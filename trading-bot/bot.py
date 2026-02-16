@@ -1,8 +1,8 @@
-from binance.client import Client
-import pandas as pd
-import ta
-import requests
-from dotenv import load_dotenv
+from binance.client import Client # type: ignore
+import pandas as pd # type: ignore
+import ta # type: ignore
+import requests # type: ignore
+from dotenv import load_dotenv # type: ignore
 import os
 
 
@@ -63,14 +63,11 @@ def analyze_symbol(symbol):
             f"MACD: {latest['macd']:.4f}\n"
             f"Signal: {signal}"
         )    
-
+        print(msg)
         send_telegram(msg)
         last_signals[symbol] = signal
 
-import time
 
 
-while True:
-    for sym in symbols:
-        analyze_symbol(sym)
-    time.sleep(3600)  # 1 hour
+for sym in symbols:
+    analyze_symbol(sym)
